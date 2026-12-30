@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STTech</title>
+<script>
+// Chọn sáng/tối ngay từ đầu để ban đêm trang không chớp trắng. Quy tắc đầy đủ nằm ở src/lib/theme.js.
+(function () {
+  var hour = (new Date().getUTCHours() + 7) % 24, theme = hour >= 6 && hour < 18 ? 'light' : 'dark';
+  try { var c = JSON.parse(localStorage.getItem('sttech-theme')); if (c && c.until > Date.now()) theme = c.theme; } catch (e) {}
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
+<meta name="description" content="STTech mang đến các giải pháp phần mềm lõi cho Giáo dục, chính quyền số và doanh nghiệp Việt: AMS, DMS, TMIS, CBVC, DTI, EDIS, EBook, LMS, RMS, EMS.">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap">
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
